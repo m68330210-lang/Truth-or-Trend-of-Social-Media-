@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flashcards Quiz Game</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+    }
+    h1 { margin-bottom: 10px; }
+    .card-container {
+        width: 900px;
+        max-width: 100%;
+        margin: 20px auto;
+        perspective: 1000px;
+    }
+    #flashcard {
+        width: 100%;
+        height: 260px;
+        position: relative;
+        transform-style: preserve-3d;
+        transition: transform 0.6s;
+        cursor: pointer;
+    }
+    .side {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        padding: 30px;
+        box-sizing: border-box;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        backface-visibility: hidden;
+        text-align: center;
+        white-space: normal;
+        font-size: 32px;
+        font-weight: bold;
+        line-height: 1.3;
+    }
+    .back {
+        transform: rotateY(180deg);
+        font-size: 20px;
+        line-height: 1.2;
+    }
+    #flashcard.flipped {
+        transform: rotateY(180deg);
+    }
+    #controls {
+        margin-top: 20px;
+    }
+    button {
+        padding: 10px 20px;
+        margin: 5px;
+        font-size: 18px;
+        cursor: pointer;
+        border: none;
+        background: #0077ff;
+        color: white;
+        border-radius: 6px;
+        font-weight: bold;
+    }
+    button:hover {
+        background: #005fd1;
+    }
+    #counter {
+        margin-top: 10px;
+        font-size: 24px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+
+<h1>Flashcards Quiz Game</h1>
+<p>Click the card to flip it!</p>
+
+<div class="card-container">
+    <div id="flashcard">
+        <div class="side front" id="front"></div>
+        <div class="side back" id="back"></div>
+    </div>
+</div>
+
+<div id="controls">
+    <button onclick="prevCard()">Previous</button>
+    <button onclick="nextCard()">Next</button>
+    <button onclick="shuffleCards()">Shuffle</button>
+</div>
+
+<div id="counter"></div>
+
+<script>
+const flashcards = [
+  {front:"New photos show a huge glacier melting faster than last year.", info:"Science Headline", class:"True", explanation:"Glaciers worldwide are melting due to rising temperatures."},
+  {front:"A biologist explains that some frogs can freeze and thaw safely.", info:"Expert Video", class:"True", explanation:"Certain frog species survive winter by freezing."},
+  {front:"Chocolate milk comes from brown cows.", info:"Viral Meme", class:"False", explanation:"Chocolate milk is simply flavored milk."},
+  {front:"Phones can read your mind through your fingerprints.", info:"Trendy Tweet", class:"False", explanation:"Fingerprints cannot reveal thoughts."},
+  {front:"It snowed this week, so climate change must be over.", info:"Climate Post", class:"Misleading", explanation:"Weather ≠ long-term climate trends."},
+  {front:"Teen headaches doubled this year—something is seriously wrong!", info:"Health Statistic", class:"Misleading", explanation:"Increase may be due to screens or stress."}
+];
+
+let index = 0;
+
+function renderCard() {
+    const card = flashcards[index];
+    document.getElementById("front").innerText = card.front;
+    document.getElementById("back").innerText =
+        "📌 Information Type: " + card.info + "\n\n" +
+        "🔎 Classification: " + card.class + "\n\n" +
+        "📝 Explanation: " + card.explanation;
+    document.getElementById("counter").innerText = `Card ${index+1} of ${flashcards.length}`;
+    document.getElementById("flashcard").classList.remove("flipped");
+}
+
+document.getElementById("flashcard").onclick = function() {
+    this.classList.toggle("flipped");
+};
+
+function nextCard() { index = (index+1) % flashcards.length; renderCard(); }
+function prevCard() { index = (index-1+flashcards.length) % flashcards.length; renderCard(); }
+function shuffleCards() { for(let i=flashcards.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[flashcards[i],flashcards[j]]=[flashcards[j],flashcards[i]];} index=0; renderCard(); }
+
+renderCard();
+</script>
+
+</body>
+</html>
